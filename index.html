@@ -1,44 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electronics Toolkit – Free Calculators, Logic Gates & Formulas</title>
+<meta name="description" content="Free electronics toolkit for students: Ohm's law, power, series and parallel resistance, LED resistor and voltage divider calculators, Boolean algebra solver, resistor colour code, capacitor code, logic gate simulator, truth tables and formulas.">
 <style>
-.bs{--bs-accent:#2563eb;--bs-line:rgba(128,128,128,.35);--bs-soft:rgba(128,128,128,.12);max-width:900px;margin:0 auto;padding:20px;color:inherit;font-family:inherit;line-height:1.5;box-sizing:border-box}
-.bs *{box-sizing:border-box}
-.bs h2{margin:0 0 8px}
-.bs p{margin:0 0 12px}
-.bs label{display:block;font-weight:600;margin-bottom:4px}
-.bs-row{display:flex;gap:8px;flex-wrap:wrap}
-.bs-in,.bs select{width:100%;padding:10px 12px;font:600 1rem ui-monospace,Menlo,Consolas,monospace;border:2px solid var(--bs-line);border-radius:10px;background:transparent;color:inherit}
-.bs-in{flex:1 1 260px;min-width:0;width:auto;font-size:1.1rem}
-.bs select option{color:#111;background:#fff}
-.bs-in:focus,.bs select:focus{outline:none;border-color:var(--bs-accent)}
-.bs button{padding:12px 18px;border:0;border-radius:10px;font-weight:700;font-size:1rem;cursor:pointer;background:var(--bs-accent);color:#fff}
-.bs button.bs-ghost{background:var(--bs-soft);color:inherit}
-.bs button.bs-chip{padding:6px 12px;font:600 .85rem ui-monospace,Menlo,Consolas,monospace;background:var(--bs-soft);color:inherit;border-radius:999px}
-.bs button:focus-visible,.bs-help summary:focus-visible{outline:3px solid var(--bs-accent);outline-offset:2px}
-.bs-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.bs-help{margin:6px 0 4px}
-.bs-help summary{cursor:pointer;font-weight:600}
-.bs-help ul{margin:8px 0 0;padding-left:20px}
-.bs-help code{font-family:ui-monospace,Menlo,Consolas,monospace}
-.bs-card{border:1px solid var(--bs-line);border-radius:12px;padding:14px 16px;margin-top:14px}
-.bs-card h3{margin:0 0 10px;font-size:1.05rem}
-.bs-big{font:700 1.3rem ui-monospace,Menlo,Consolas,monospace;color:var(--bs-accent);word-break:break-word}
-.bs-err{color:#dc2626;font-weight:600}
-.bs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.bs-scroll{overflow-x:auto}
-.bs-table{border-collapse:collapse;width:100%;text-align:center;font-family:ui-monospace,Menlo,Consolas,monospace}
-.bs-table th,.bs-table td{border:1px solid var(--bs-line);padding:6px 10px;white-space:nowrap}
-.bs-table th.bs-mid,.bs-table td.bs-mid{background:var(--bs-soft)}
-.bs-table th.bs-f{background:var(--bs-accent);color:#fff}
-.bs-table td.bs-f{font-weight:700}
-.bs-table td.bs-one{color:var(--bs-accent);font-weight:700}
-.bs-res{display:flex;align-items:center;margin:14px 0}
-.bs-wire{width:34px;height:4px;background:#999}
-.bs-body{display:flex;gap:10px;padding:8px 22px;background:#d9c7a0;border-radius:14px}
-.bs-band{width:14px;height:44px;border-radius:2px;border:1px solid rgba(0,0,0,.35)}
-.bs-dot{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.4);vertical-align:-2px;margin-right:4px}
+:root{--primary:#2563eb;--dark:#172554;--bg:#f1f5f9;--white:#ffffff;--text:#1e293b}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:var(--dark);color:white;padding:22px;text-align:center}
+header h1{margin-bottom:8px}
+nav{background:#1e40af;display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:12px}
+nav button{background:transparent;color:white;border:none;padding:10px 14px;cursor:pointer;font-size:15px;border-radius:6px}
+nav button:hover{background:#3b82f6}
+.container{max-width:1050px;margin:25px auto;padding:15px}
+.section{display:none}
+.section.active{display:block}
+h2{margin-bottom:18px;color:var(--dark)}
+.card{background:white;padding:22px;margin-bottom:18px;border-radius:12px;box-shadow:0 3px 12px #00000010}
+.card h3{margin-bottom:15px;color:var(--primary)}
+input,select{width:100%;padding:12px;margin:8px 0 15px;border:1px solid #cbd5e1;border-radius:6px;font-size:15px}
+.btn{background:var(--primary);color:white;border:none;padding:12px 20px;border-radius:6px;cursor:pointer;margin-top:5px}
+.btn:hover{background:#1d4ed8}
+.result{margin-top:15px;padding:12px;background:#dcfce7;color:#166534;border-radius:6px;font-weight:bold;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.formula{background:#eff6ff;padding:15px;margin:10px 0;border-left:4px solid var(--primary);border-radius:5px}
+footer{background:var(--dark);color:white;text-align:center;padding:20px;margin-top:40px}
+li{margin:10px 0 10px 20px}
+
+/* ===== Boolean solver + resistor / capacitor tools ===== */
+.bs p{line-height:1.5;margin-bottom:10px}
+.bs code{background:#e2e8f0;padding:1px 6px;border-radius:4px;font-size:.9em}
+.bs label{display:block;font-weight:bold;font-size:14px;margin-top:6px}
+.bs-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 6px}
+.bs-row .bs-in{flex:1 1 260px;width:auto;margin:0}
+.bs-row button,.bs-chip{background:var(--primary);color:#fff;border:none;padding:12px 20px;border-radius:6px;cursor:pointer;font-size:15px}
+.bs-row button:hover{background:#1d4ed8}
+.bs-row button.bs-ghost{background:#e2e8f0;color:var(--text)}
+.bs-row button.bs-ghost:hover{background:#cbd5e1}
+.bs-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.bs-chip{background:#dbeafe;color:#1e3a8a;padding:7px 12px;font-size:14px;font-family:monospace}
+.bs-chip:hover{background:#bfdbfe}
+.bs-help{background:#fff;border-radius:12px;padding:14px 18px;margin:12px 0 18px;box-shadow:0 3px 12px #00000010}
+.bs-help summary{cursor:pointer;font-weight:bold;color:var(--primary)}
+.bs-card{background:#fff;padding:22px;margin-bottom:18px;border-radius:12px;box-shadow:0 3px 12px #00000010}
+.bs-card h3{margin-bottom:12px;color:var(--primary)}
+.bs-big{font-size:1.3rem;font-weight:bold;color:var(--dark);overflow-wrap:anywhere;margin-bottom:6px}
+.bs-err{color:#b91c1c;font-weight:bold}
+.bs-scroll{overflow-x:auto;max-width:100%}
+.bs-table{border-collapse:collapse;width:100%;text-align:center;margin-top:6px}
+.bs-table th,.bs-table td{border:1px solid #cbd5e1;padding:8px 12px;white-space:nowrap}
+.bs-table th{background:#eff6ff;color:var(--dark)}
+.bs-table th.bs-f{background:#dbeafe}
+.bs-table td.bs-f{font-weight:bold}
+.bs-table td.bs-one{background:#dcfce7;color:#166534}
+.bs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.bs-grid input,.bs-grid select{margin:6px 0 4px}
+.bs-res{display:flex;align-items:center;justify-content:center;margin:18px 0}
+.bs-wire{display:block;width:50px;height:5px;background:#94a3b8}
+.bs-body{display:flex;align-items:stretch;gap:12px;padding:0 20px;height:46px;background:#e8c9a0;border-radius:23px;border:2px solid #c9a679}
+.bs-band{display:block;width:12px;border-radius:2px;border:1px solid #00000030}
+.bs-dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;border:1px solid #00000050;vertical-align:middle}
+@media(max-width:600px){header h1{font-size:23px}nav button{font-size:13px;padding:8px}}
 </style>
+</head>
+<body>
+<header>
+<h1>⚡ Electronics Toolkit</h1>
+<p>Your Engineering Calculator and Learning Platform</p>
+</header>
+<nav>
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('calculators')">Calculators</button>
+<button onclick="showPage('logic')">Logic Gates</button>
+<button onclick="showPage('truth')">Truth Table</button>
+<button onclick="showPage('boolean-solver')">Boolean Solver</button>
+<button onclick="showPage('resistor-tools')">Resistor &amp; Capacitor</button>
+<button onclick="showPage('formulas')">Formulas</button>
+<button onclick="showPage('learning')">Learning Centre</button>
+<button onclick="showPage('about')">About</button>
+<button onclick="showPage('privacy')">Privacy Policy</button>
+</nav>
+<main class="container">
+
+<section id="home" class="section active">
+<div class="card">
+<h2>Welcome to Electronics Toolkit!</h2>
+<p>An easy-to-use platform designed for electronics engineering students. Calculate electrical values, understand logic gates and learn important formulas.</p>
+</div>
+<div class="grid">
+<div class="card"><h3>⚡ Calculators</h3><p>Calculate voltage, current, resistance and power.</p><button class="btn" onclick="showPage('calculators')">Open Calculators</button></div>
+<div class="card"><h3>🔌 Logic Gates</h3><p>Understand basic digital logic gates.</p><button class="btn" onclick="showPage('logic')">Explore Gates</button></div>
+<div class="card"><h3>🧮 Boolean Solver</h3><p>Truth table, simplified form and canonical SOP / POS.</p><button class="btn" onclick="showPage('boolean-solver')">Open Solver</button></div>
+<div class="card"><h3>🎨 Resistor &amp; Capacitor</h3><p>Resistor colour code and capacitor code converter.</p><button class="btn" onclick="showPage('resistor-tools')">Open Tools</button></div>
+<div class="card"><h3>📚 Formula Library</h3><p>Learn essential electronics formulas.</p><button class="btn" onclick="showPage('formulas')">View Formulas</button></div>
+</div>
+</section>
+
+<section id="calculators" class="section">
+<h2>Electronics Calculators</h2>
+
+<div class="card"><h3>1. Ohm's Law Calculator</h3>
+<label>Voltage (V)</label><input type="number" id="voltage" placeholder="Enter voltage">
+<label>Current (A)</label><input type="number" id="current" placeholder="Enter current">
+<label>Resistance (Ω)</label><input type="number" id="resistance" placeholder="Enter resistance">
+<button class="btn" onclick="ohmsLaw()">Calculate</button>
+<div class="result" id="ohmResult">Result will appear here.</div></div>
+
+<div class="card"><h3>2. Electrical Power Calculator</h3>
+<label>Voltage (V)</label><input type="number" id="pVoltage" placeholder="Enter voltage">
+<label>Current (A)</label><input type="number" id="pCurrent" placeholder="Enter current">
+<button class="btn" onclick="powerCalc()">Calculate Power</button>
+<div class="result" id="powerResult">Result will appear here.</div></div>
+
+<div class="card"><h3>3. Series Resistance Calculator</h3>
+<label>Resistance R1 (Ω)</label><input type="number" id="r1" placeholder="R1">
+<label>Resistance R2 (Ω)</label><input type="number" id="r2" placeholder="R2">
+<label>Resistance R3 (Ω)</label><input type="number" id="r3" placeholder="R3">
+<button class="btn" onclick="seriesCalc()">Calculate</button>
+<div class="result" id="seriesResult">Result will appear here.</div></div>
+
+<div class="card"><h3>4. Parallel Resistance Calculator</h3>
+<label>Resistance R1 (Ω)</label><input type="number" id="pr1" placeholder="R1">
+<label>Resistance R2 (Ω)</label><input type="number" id="pr2" placeholder="R2">
+<label>Resistance R3 (Ω)</label><input type="number" id="pr3" placeholder="R3">
+<button class="btn" onclick="parallelCalc()">Calculate</button>
+<div class="result" id="parallelResult">Result will appear here.</div></div>
+
+<div class="card"><h3>5. LED Resistor Calculator</h3>
+<label>Supply Voltage (V)</label><input type="number" id="supply" placeholder="Supply voltage">
+<label>LED Forward Voltage (V)</label><input type="number" id="led" placeholder="LED voltage">
+<label>LED Current (mA)</label><input type="number" id="ledCurrent" placeholder="Current in mA">
+<button class="btn" onclick="ledCalc()">Calculate</button>
+<div class="result" id="ledResult">Result will appear here.</div></div>
+
+<div class="card"><h3>6. Frequency Calculator</h3>
+<label>Time Period (seconds)</label><input type="number" id="period" placeholder="Enter time period">
+<button class="btn" onclick="frequencyCalc()">Calculate</button>
+<div class="result" id="frequencyResult">Result will appear here.</div></div>
+
+<div class="card"><h3>7. Voltage Divider Calculator</h3>
+<label>Input Voltage (V)</label><input type="number" id="vin" placeholder="Input voltage">
+<label>R1 (Ω)</label><input type="number" id="vr1" placeholder="Resistance 1">
+<label>R2 (Ω)</label><input type="number" id="vr2" placeholder="Resistance 2">
+<button class="btn" onclick="dividerCalc()">Calculate</button>
+<div class="result" id="dividerResult">Result will appear here.</div></div>
+</section>
+
+<section id="logic" class="section">
+<h2>Digital Logic Gates</h2>
+<div class="card"><h3>Logic Gate Simulator</h3>
+<label>Input A</label><select id="inputA"><option value="0">0</option><option value="1">1</option></select>
+<label>Input B</label><select id="inputB"><option value="0">0</option><option value="1">1</option></select>
+<label>Select Gate</label>
+<select id="gate"><option value="AND">AND</option><option value="OR">OR</option><option value="NOT">NOT</option><option value="NAND">NAND</option><option value="NOR">NOR</option><option value="XOR">XOR</option><option value="XNOR">XNOR</option></select>
+<button class="btn" onclick="logicCalc()">Calculate Output</button>
+<div class="result" id="logicResult">Output will appear here.</div></div>
+<div class="card"><h3>Logic Gate Definitions</h3>
+<ul>
+<li>AND: Output is 1 when both inputs are 1.</li>
+<li>OR: Output is 1 when at least one input is 1.</li>
+<li>NOT: Produces the opposite input.</li>
+<li>NAND: Opposite of AND.</li>
+<li>NOR: Opposite of OR.</li>
+<li>XOR: Output is 1 when inputs are different.</li>
+<li>XNOR: Output is 1 when inputs are the same.</li>
+</ul></div>
+</section>
+
+<section id="truth" class="section">
+<h2>Truth Table Generator</h2>
+<div class="card">
+<p>Select a logic gate to generate its truth table.</p>
+<select id="truthGate"><option value="AND">AND</option><option value="OR">OR</option><option value="NAND">NAND</option><option value="NOR">NOR</option><option value="XOR">XOR</option><option value="XNOR">XNOR</option></select>
+<button class="btn" onclick="generateTruth()">Generate Table</button>
+<div id="truthResult"></div>
+</div>
+</section>
 
 <!-- ================= BOOLEAN SOLVER ================= -->
-<section id="boolean-solver" class="bs">
+<section id="boolean-solver" class="section bs">
   <h2>🧮 Boolean Algebra Solver</h2>
   <p>Type any Boolean expression. You get the truth table, the simplified form and the canonical SOP / POS. Use <code>=</code> to check whether two expressions are equal.</p>
   <div class="bs-row">
@@ -366,7 +508,7 @@
 </section>
 
 <!-- ============ RESISTOR COLOUR CODE + CAPACITOR CODE ============ -->
-<section id="resistor-tools" class="bs">
+<section id="resistor-tools" class="section bs">
   <h2>🎨 Resistor Colour Code</h2>
 
   <div class="bs-card">
@@ -546,3 +688,138 @@
 })();
 </script>
 </section>
+
+<section id="formulas" class="section">
+<h2>Electronics Formula Library</h2>
+<div class="formula"><h3>Ohm's Law</h3><p>V = I × R</p></div>
+<div class="formula"><h3>Electrical Power</h3><p>P = V × I</p></div>
+<div class="formula"><h3>Resistance in Series</h3><p>R = R1 + R2 + R3</p></div>
+<div class="formula"><h3>Resistance in Parallel</h3><p>1/R = 1/R1 + 1/R2 + 1/R3</p></div>
+<div class="formula"><h3>Frequency</h3><p>f = 1/T</p></div>
+<div class="formula"><h3>Capacitive Reactance</h3><p>XC = 1 / (2πfC)</p></div>
+<div class="formula"><h3>Inductive Reactance</h3><p>XL = 2πfL</p></div>
+<div class="formula"><h3>Voltage Divider</h3><p>Vout = Vin × R2 / (R1 + R2)</p></div>
+</section>
+
+<section id="learning" class="section">
+<h2>Learning Centre</h2>
+<div class="card"><h3>Basic Electronics</h3><p>Electronics is the study of electrical circuits and components used to control the flow of electrons.</p></div>
+<div class="card"><h3>Resistor</h3><p>A resistor is a passive component that opposes the flow of electric current.</p></div>
+<div class="card"><h3>Capacitor</h3><p>A capacitor stores electrical energy in an electric field.</p></div>
+<div class="card"><h3>Diode</h3><p>A diode allows current to flow mainly in one direction.</p></div>
+<div class="card"><h3>Transistor</h3><p>A transistor is a semiconductor device used for switching and amplification.</p></div>
+<div class="card"><h3>Integrated Circuit</h3><p>An IC contains many electronic components fabricated on a single semiconductor chip.</p></div>
+</section>
+
+<section id="about" class="section">
+<div class="card">
+<h2>About Electronics Toolkit</h2>
+<p>Electronics Toolkit is a learning platform created to help electronics engineering students understand electrical calculations, digital electronics and important engineering formulas.</p>
+<br>
+<p><b>Our goal:</b> Make electronics learning simple, interactive and accessible to students.</p>
+</div>
+</section>
+
+<section id="privacy" class="section">
+<div class="card">
+<h2>Privacy Policy</h2>
+<p>Electronics Toolkit respects your privacy. The calculators run in your browser, and the numbers you enter are not sent to or stored on our servers.</p>
+<br>
+<p>We may use third-party services such as Google Search Console, Google Analytics and Google AdSense. Google may use cookies to show ads based on your visits to this and other websites. You can manage ad personalisation in your Google Ads Settings.</p>
+<br>
+<p>We do not knowingly collect any personal information from visitors.</p>
+<br>
+<p>We may update this policy from time to time. Last updated: December 2026.</p>
+</div>
+</section>
+
+</main>
+<footer>
+<p>⚡ Electronics Toolkit | Learn • Calculate • Explore</p>
+<p>Designed for Electronics Engineering Students</p>
+</footer>
+
+<script>
+function showPage(page){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+document.getElementById(page).classList.add('active');
+window.scrollTo(0,0);
+}
+function number(id){return parseFloat(document.getElementById(id).value)}
+function output(id,text){document.getElementById(id).innerText=text}
+
+function ohmsLaw(){
+let v=number('voltage'),i=number('current'),r=number('resistance');
+let filled=[v,i,r].filter(x=>Number.isFinite(x)).length;
+if(filled!==2){output('ohmResult','Enter exactly two values.');return}
+if([v,i,r].some(x=>Number.isFinite(x)&&x<0)){output('ohmResult','Values cannot be negative.');return}
+if(Number.isFinite(v)&&Number.isFinite(i)){
+output('ohmResult','Resistance = '+(i===0?'Undefined for zero current':(v/i).toFixed(3)+' Ω'));
+}else if(Number.isFinite(v)&&Number.isFinite(r)){
+output('ohmResult','Current = '+(r===0?'Undefined for zero resistance':(v/r).toFixed(3)+' A'));
+}else{
+output('ohmResult','Voltage = '+(i*r).toFixed(3)+' V');
+}
+}
+function powerCalc(){
+let v=number('pVoltage'),i=number('pCurrent');
+if(!Number.isFinite(v)||!Number.isFinite(i)){output('powerResult','Enter both values.');return}
+output('powerResult','Power = '+(v*i).toFixed(3)+' Watts');
+}
+function seriesCalc(){
+let values=['r1','r2','r3'].map(number);
+if(values.some(x=>!Number.isFinite(x)||x<0)){output('seriesResult','Enter three valid non-negative values.');return}
+output('seriesResult','Total Resistance = '+values.reduce((a,b)=>a+b,0)+' Ω');
+}
+function parallelCalc(){
+let values=['pr1','pr2','pr3'].map(number);
+if(values.some(x=>!Number.isFinite(x)||x<=0)){output('parallelResult','Enter three positive values.');return}
+let total=1/values.reduce((a,b)=>a+1/b,0);
+output('parallelResult','Equivalent Resistance = '+total.toFixed(3)+' Ω');
+}
+function ledCalc(){
+let supply=number('supply'),led=number('led'),current=number('ledCurrent');
+if(![supply,led,current].every(Number.isFinite)||supply<0||led<0||current<=0||supply<=led){
+output('ledResult','Enter valid values. Supply must exceed LED voltage.');return}
+let r=(supply-led)/(current/1000);
+output('ledResult','Required Resistance = '+r.toFixed(2)+' Ω. Choose a suitable standard resistor rating.');
+}
+function frequencyCalc(){
+let t=number('period');
+if(!Number.isFinite(t)||t<=0){output('frequencyResult','Enter a positive time period.');return}
+output('frequencyResult','Frequency = '+(1/t).toFixed(3)+' Hz');
+}
+function dividerCalc(){
+let v=number('vin'),r1=number('vr1'),r2=number('vr2');
+if(![v,r1,r2].every(Number.isFinite)||v<0||r1<0||r2<=0||r1+r2===0){output('dividerResult','Enter valid values.');return}
+output('dividerResult','Output Voltage = '+(v*r2/(r1+r2)).toFixed(3)+' V');
+}
+function gateOutput(gate,a,b){
+switch(gate){
+case 'AND':return a&b;
+case 'OR':return a|b;
+case 'NOT':return 1-a;
+case 'NAND':return 1-(a&b);
+case 'NOR':return 1-(a|b);
+case 'XOR':return a^b;
+case 'XNOR':return 1-(a^b);
+}
+}
+function logicCalc(){
+let a=Number(document.getElementById('inputA').value);
+let b=Number(document.getElementById('inputB').value);
+let gate=document.getElementById('gate').value;
+output('logicResult','Output of '+gate+' Gate = '+gateOutput(gate,a,b));
+}
+function generateTruth(){
+let gate=document.getElementById('truthGate').value;
+let html='<div class="card"><table border="1" cellpadding="12" cellspacing="0" width="100%"><tr><th>Input A</th><th>Input B</th><th>Output</th></tr>';
+for(let a=0;a<=1;a++){for(let b=0;b<=1;b++){
+html+='<tr><td>'+a+'</td><td>'+b+'</td><td>'+gateOutput(gate,a,b)+'</td></tr>';
+}}
+html+='</table></div>';
+document.getElementById('truthResult').innerHTML=html;
+}
+</script>
+</body>
+</html>
